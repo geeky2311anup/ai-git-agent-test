@@ -49,3 +49,35 @@ Let's consider the input list `[1, 2, 3, 4]`.
 ### Complexity Analysis
 - Time Complexity: O(n), where n is the size of the input list.
 - Space Complexity: O(n), where n is the size of the input list, due to the additional list used for storing the reversed elements.
+
+
+---
+
+## Question 3: [Question title]
+
+**Topic:** [Java concept]
+
+**Difficulty:** [Easy/Medium/Hard]
+
+### Problem
+[Complete problem statement]
+
+### Example
+[Input and expected output]
+
+### Approach
+[Step-by-step explanation]
+
+### Java Solution
+```java
+[Complete Java solution]
+```
+
+### Dry Run
+[Explain the example step by step]
+
+### Complexity Analysis
+- Time Complexity: ...
+- Space Complexity: ...
+
+Return only the question in Markdown.
