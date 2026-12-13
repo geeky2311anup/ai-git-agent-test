@@ -1,4 +1,4 @@
-## Question 2: Implement a Java function to reverse a given list without using any built-in reverse method.
+## Question 1: Implement a Java function to reverse a given list without using any built-in reverse method.
 
 **Topic:** Array and List
 
@@ -53,31 +53,61 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 ---
 
-## Question 3: [Question title]
+---
 
-**Topic:** [Java concept]
+## Question 2: Implement a Java function to check if a number is prime.
 
-**Difficulty:** [Easy/Medium/Hard]
+**Topic:** Math and Conditional Statements
+
+**Difficulty:** Easy
 
 ### Problem
-[Complete problem statement]
+Implement a Java function named `isPrime` that takes an integer as input and returns `true` if the number is prime, and `false` otherwise.
 
 ### Example
-[Input and expected output]
+Input: `11`
+Expected Output: `true`
 
 ### Approach
-[Step-by-step explanation]
+1. Check if the number is less than 2. If so, return `false`.
+2. Check if the number is 2. If so, return `true`.
+3. Iterate from 2 to the square root of the number (inclusive).
+4. For each number, check if it divides the input number evenly. If it does, return `false`.
+5. If none of the above conditions are met, return `true`.
 
 ### Java Solution
 ```java
-[Complete Java solution]
+public class PrimeChecker {
+    public static boolean isPrime(int number) {
+        if (number < 2) {
+            return false;
+        }
+        if (number == 2) {
+            return true;
+        }
+        for (int i = 2; i <= Math.sqrt(number); i++) {
+            if (number % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPrime(11)); // Expected output: true
+    }
+}
 ```
 
 ### Dry Run
-[Explain the example step by step]
+Let's consider the input number `11`.
+1. Check if `11` is less than 2. Since `11 > 2`, proceed.
+2. Check if `11` is 2. Since `11 > 2`, proceed.
+3. Check numbers from 2 to the square root of `11` (which is `3`).
+   - For `i = 2`, `11 % 2 != 0`.
+   - For `i = 3`, `11 % 3 != 0`.
+4. Since none of the numbers divide `11` evenly, return `true`.
 
 ### Complexity Analysis
-- Time Complexity: ...
-- Space Complexity: ...
-
-Return only the question in Markdown.
+- Time Complexity: O(sqrt(n)), where n is the input number.
+- Space Complexity: O(1), as the function uses a constant amount of extra space.
