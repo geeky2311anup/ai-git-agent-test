@@ -55,6 +55,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 ---
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -110,4 +112,77 @@ Let's consider the input number `11`.
 
 ### Complexity Analysis
 - Time Complexity: O(sqrt(n)), where n is the input number.
+- Space Complexity: O(1), as the function uses a constant amount of extra space.
+
+---
+
+## Question 3: Write a Java program to calculate the sum of all prime numbers between 1 and a given limit using recursion.
+
+**Topic:** Recursion
+
+**Difficulty:** Medium
+
+### Problem
+Write a Java program named `sumOfPrimes` that takes an integer `limit` as input and returns the sum of all prime numbers between 1 and the given limit.
+
+### Example
+Input: `10`
+Expected Output: `17`
+
+### Approach
+1. Define a helper method `isPrime` to check if a number is prime.
+2. Define a recursive method `sumPrimes` that calls `isPrime` to check each number between 1 and the limit.
+3. If a number is prime, add it to the sum.
+4. Return the total sum of all prime numbers.
+
+### Java Solution
+```java
+public class SumOfPrimes {
+    public static int sumOfPrimes(int limit) {
+        int sum = 0;
+        for (int i = 2; i <= limit; i++) {
+            if (isPrime(i)) {
+                sum += i;
+            }
+        }
+        return sum;
+    }
+
+    public static boolean isPrime(int number) {
+        if (number < 2) {
+            return false;
+        }
+        for (int i = 2; i <= Math.sqrt(number); i++) {
+            if (number % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        int limit = 10;
+        System.out.println(sumOfPrimes(limit)); // Expected output: 17
+    }
+}
+```
+
+### Dry Run
+Let's consider the input limit `10`.
+1. Initialize `sum` to 0.
+2. Iterate from 2 to 10.
+   - For `i = 2`, `isPrime(2) == true`, add 2 to `sum`.
+   - For `i = 3`, `isPrime(3) == true`, add 3 to `sum`.
+   - For `i = 4`, `isPrime(4) == false`.
+   - For `i = 5`, `isPrime(5) == true`, add 5 to `sum`.
+   - For `i = 6`, `isPrime(6) == false`.
+   - For `i = 7`, `isPrime(7) == true`, add 7 to `sum`.
+   - For `i = 8`, `isPrime(8) == false`.
+   - For `i = 9`, `isPrime(9) == false`.
+   - For `i = 10`, `isPrime(10) == false`.
+3. After iterating through all numbers, `sum` will contain 17.
+4. Return `sum`.
+
+### Complexity Analysis
+- Time Complexity: O(n * sqrt(n)), where n is the input limit.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
