@@ -57,6 +57,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -115,6 +117,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 ## Question 3: Write a Java program to calculate the sum of all prime numbers between 1 and a given limit using recursion.
 
@@ -185,4 +189,67 @@ Let's consider the input limit `10`.
 
 ### Complexity Analysis
 - Time Complexity: O(n * sqrt(n)), where n is the input limit.
+- Space Complexity: O(1), as the function uses a constant amount of extra space.
+
+---
+
+## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
+
+**Topic:** String manipulation, Recursion
+
+**Difficulty:** Medium
+
+### Problem
+Implement a Java program named `findLongestCommonPrefix` that takes an array of strings as input and returns the longest common prefix among all the strings.
+
+### Example
+Input: `["flower", "flow", "flight"]`
+Expected Output: `"fl"`
+
+### Approach
+1. Define a helper method `commonPrefix` that takes two strings and returns the common prefix.
+2. Define a recursive method `findLongestCommonPrefix` that takes an array of strings and the current index.
+3. If the array has only one string, return that string.
+4. For each string, call `commonPrefix` with the current prefix and the next string.
+5. Return the common prefix of the current prefix and the result of the recursive call.
+
+### Java Solution
+```java
+import java.util.Arrays;
+
+public class LongestCommonPrefix {
+    public static String findLongestCommonPrefix(String[] strs) {
+        if (strs == null || strs.length == 0) {
+            return "";
+        }
+        return commonPrefix(strs, 0);
+    }
+
+    private static String commonPrefix(String[] strs, int index) {
+        if (index == strs.length - 1) {
+            return strs[index];
+        }
+        String prefix = commonPrefix(strs, index + 1);
+        return strs[index].substring(0, Math.min(strs[index].length(), prefix.length())) == prefix ? prefix : prefix.substring(0, prefix.length() - 1);
+    }
+
+    public static void main(String[] args) {
+        String[] strs = {"flower", "flow", "flight"};
+        System.out.println(findLongestCommonPrefix(strs)); // Expected output: "fl"
+    }
+}
+```
+
+### Dry Run
+Let's consider the input array `["flower", "flow", "flight"]`.
+1. Initialize `prefix` to the first string in the array, `"flower"`.
+2. Call `commonPrefix` with `prefix` and the second string `"flow"`.
+   - Since the `commonPrefix` method checks for a common prefix, it finds the common prefix `"fl"`.
+3. Call `commonPrefix` with `prefix` and the third string `"flight"`.
+   - Since the `commonPrefix` method checks for a common prefix, it finds the common prefix `"fl"`.
+4. After iterating through all strings, `prefix` will contain `"fl"`.
+5. Return `prefix`.
+
+### Complexity Analysis
+- Time Complexity: O(n * m), where n is the number of strings and m is the average length of the strings.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
