@@ -61,6 +61,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -119,6 +121,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -199,6 +203,8 @@ Let's consider the input limit `10`.
 
 
 
+
+
 ## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
 
 **Topic:** String manipulation, Recursion
@@ -262,11 +268,76 @@ Let's consider the input array `["flower", "flow", "flight"]`.
 
 ---
 
+
+
 ## Question 5: Implement a Java function to reverse a string using recursion.
 
 **Topic:** String manipulation, Recursion
 
 **Difficulty:** Medium
+
+### Problem
+Implement a Java function named `reverse` that takes a string as input and returns the reversed string.
+
+### Example
+Input: `"hello"`
+Expected Output: `"olleh"`
+
+### Approach
+1. Define a helper method `reverseHelper` that takes the current index and the remaining substring.
+2. Base case: If the index is greater than or equal to the length of the substring, return an empty string.
+3. Recursive case: Call `reverseHelper` with the current index incremented by 1 and the substring excluding the current character.
+4. Concatenate the current character with the result of the recursive call.
+
+### Java Solution
+```java
+public class StringReverser {
+    public static String reverse(String input) {
+        if (input == null || input.isEmpty()) {
+            return input;
+        }
+        return reverseHelper(input, 0, input.length());
+    }
+
+    private static String reverseHelper(String input, int start, int end) {
+        if (start >= end) {
+            return "";
+        }
+        char currentChar = input.charAt(start);
+        return currentChar + reverseHelper(input, start + 1, end);
+    }
+
+    public static void main(String[] args) {
+        String input = "hello";
+        String reversed = reverse(input);
+        System.out.println(reversed); // Expected output: "olleh"
+    }
+}
+```
+
+### Dry Run
+Let's consider the input string `"hello"`.
+1. Initialize `start` to 0, `end` to the length of the string, and `result` to an empty string.
+2. Call `reverseHelper` with `start` as 0, `end` as 5, and `result` as an empty string.
+   - Since `start` is less than `end`, call `reverseHelper` with `start` as 1, `end` as 5, and `result` as `"h"`.
+     - Since `start` is less than `end`, call `reverseHelper` with `start` as 2, `end` as 5, and `result` as `"el"`.
+       - Since `start` is less than `end`, call `reverseHelper` with `start` as 3, `end` as 5, and `result` as `"lo"`.
+         - Since `start` is not less than `end`, return `"ol"`.
+       - Concatenate `"ol"` with `"el"` to get `"elo"`.
+     - Concatenate `"elo"` with `"h"` to get `"hello"`.
+   - Concatenate `"hello"` with an empty string to get `"hello"`.
+
+### Complexity Analysis
+- Time Complexity: O(n), where n is the length of the input string.
+- Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
+
+---
+
+## Question 6: Reverse a String Using Recursion
+
+**Topic:** String manipulation, Recursion
+
+**Difficulty:** Easy
 
 ### Problem
 Implement a Java function named `reverse` that takes a string as input and returns the reversed string.
