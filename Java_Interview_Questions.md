@@ -63,6 +63,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -121,6 +123,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -205,6 +209,8 @@ Let's consider the input limit `10`.
 
 
 
+
+
 ## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
 
 **Topic:** String manipulation, Recursion
@@ -267,6 +273,8 @@ Let's consider the input array `["flower", "flow", "flight"]`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -333,6 +341,8 @@ Let's consider the input string `"hello"`.
 
 ---
 
+
+
 ## Question 6: Reverse a String Using Recursion
 
 **Topic:** String manipulation, Recursion
@@ -393,3 +403,72 @@ Let's consider the input string `"hello"`.
 ### Complexity Analysis
 - Time Complexity: O(n), where n is the length of the input string.
 - Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
+
+---
+
+## Question 7: Implement a Java function to check if a string is a palindrome.
+
+**Topic:** String manipulation
+
+**Difficulty:** Easy
+
+### Problem
+Implement a Java function named `isPalindrome` that takes a string as input and returns `true` if the string is a palindrome and `false` otherwise.
+
+### Example
+Input: `"racecar"`
+Expected Output: `true`
+
+### Approach
+1. Define a helper method `isPalindromeHelper` that takes the current index and the remaining substring.
+2. Base case: If the index is greater than or equal to the length of the substring, return `true`.
+3. Recursive case: Call `isPalindromeHelper` with the current index incremented by 1 and the substring excluding the current character.
+4. Check if the first and last characters of the substring are the same. If not, return `false`.
+5. Concatenate the first character with the result of the recursive call and the second character with the result of the recursive call.
+
+### Java Solution
+```java
+public class PalindromeChecker {
+    public static boolean isPalindrome(String input) {
+        if (input == null || input.isEmpty()) {
+            return true;
+        }
+        return isPalindromeHelper(input, 0, input.length());
+    }
+
+    private static boolean isPalindromeHelper(String input, int start, int end) {
+        if (start >= end) {
+            return true;
+        }
+        char firstChar = input.charAt(start);
+        char lastChar = input.charAt(end - 1);
+        if (firstChar != lastChar) {
+            return false;
+        }
+        return isPalindromeHelper(input, start + 1, end - 1);
+    }
+
+    public static void main(String[] args) {
+        String input = "racecar";
+        boolean result = isPalindrome(input);
+        System.out.println(result); // Expected output: true
+    }
+}
+```
+
+### Dry Run
+Let's consider the input string `"racecar"`.
+1. Initialize `start` to 0, `end` to the length of the string, and `result` to `true`.
+2. Call `isPalindromeHelper` with `start` as 0, `end` as 5, and `result` as `true`.
+   - Since `start` is less than `end`, call `isPalindromeHelper` with `start` as 1, `end` as 4, and `result` as `true`.
+     - Since `start` is less than `end`, call `isPalindromeHelper` with `start` as 2, `end` as 3, and `result` as `true`.
+       - Since `start` is not less than `end`, return `true`.
+   - Since the `isPalindromeHelper` method returns `true` at this point, the entire string is a palindrome.
+
+### Complexity Analysis
+- Time Complexity: O(n), where n is the length of the input string.
+- Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
+
+---
+
+This question tests the ability to manipulate strings and apply recursion to solve a common programming problem.
