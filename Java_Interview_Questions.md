@@ -67,6 +67,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -125,6 +127,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -217,6 +221,8 @@ Let's consider the input limit `10`.
 
 
 
+
+
 ## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
 
 **Topic:** String manipulation, Recursion
@@ -279,6 +285,8 @@ Let's consider the input array `["flower", "flow", "flight"]`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -353,6 +361,8 @@ Let's consider the input string `"hello"`.
 
 
 
+
+
 ## Question 6: Reverse a String Using Recursion
 
 **Topic:** String manipulation, Recursion
@@ -415,6 +425,8 @@ Let's consider the input string `"hello"`.
 - Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -487,6 +499,8 @@ This question tests the ability to manipulate strings and apply recursion to sol
 
 ---
 
+
+
 ## Question 8: Implement a Java function to calculate the factorial of a given number using recursion.
 
 **Topic:** Recursion, Factorial Calculation
@@ -547,3 +561,75 @@ Let's consider the input `5`.
 ### Complexity Analysis
 - Time Complexity: O(n), where n is the input number.
 - Space Complexity: O(n), where n is the input number, due to the recursive call stack.
+
+---
+
+## Question 9: Implement a Java function to calculate the sum of all elements in a given list using recursion.
+
+**Topic:** Recursion, List Sum
+
+**Difficulty:** Easy
+
+### Problem
+Implement a Java function named `calculateListSum` that takes a list of integers as input and returns the sum of all elements in that list.
+
+### Example
+Input: `[1, 2, 3, 4, 5]`
+Expected Output: `15`
+
+### Approach
+1. Define a helper method `calculateListSumHelper` that takes the current index and the list.
+2. Base case: If the index is equal to the length of the list, return 0.
+3. Recursive case: Call `calculateListSumHelper` with the current index incremented by 1 and the remaining list.
+4. Add the current element to the result of the recursive call.
+
+### Java Solution
+```java
+import java.util.List;
+
+public class ListSumCalculator {
+    public static int calculateListSum(List<Integer> list) {
+        if (list == null || list.isEmpty()) {
+            return 0;
+        }
+        return calculateListSumHelper(list, 0);
+    }
+
+    private static int calculateListSumHelper(List<Integer> list, int index) {
+        if (index == list.size()) {
+            return 0;
+        }
+        int currentElement = list.get(index);
+        return currentElement + calculateListSumHelper(list, index + 1);
+    }
+
+    public static void main(String[] args) {
+        List<Integer> input = List.of(1, 2, 3, 4, 5);
+        int result = calculateListSum(input);
+        System.out.println(result); // Expected output: 15
+    }
+}
+```
+
+### Dry Run
+Let's consider the input `[1, 2, 3, 4, 5]`.
+1. Initialize `index` to 0, `result` to 0.
+2. Call `calculateListSumHelper` with `index` as 0 and `list` as `[1, 2, 3, 4, 5]`.
+   - Since `index` is not equal to the length of the list, call `calculateListSumHelper` with `index` as 1 and `list` as `[2, 3, 4, 5]`.
+     - Since `index` is not equal to the length of the list, call `calculateListSumHelper` with `index` as 2 and `list` as `[3, 4, 5]`.
+       - Since `index` is not equal to the length of the list, call `calculateListSumHelper` with `index` as 3 and `list` as `[4, 5]`.
+         - Since `index` is not equal to the length of the list, call `calculateListSumHelper` with `index` as 4 and `list` as `[5]`.
+           - Since `index` is equal to the length of the list, return 0.
+         - Add 5 to the result of the recursive call and return 15.
+       - Add 4 to the result of the recursive call and return 19.
+     - Add 3 to the result of the recursive call and return 22.
+   - Add 2 to the result of the recursive call and return 24.
+2. Add 1 to the result of the recursive call and return 25.
+
+### Complexity Analysis
+- Time Complexity: O(n), where n is the length of the list.
+- Space Complexity: O(n), where n is the length of the list, due to the recursive call stack.
+
+---
+
+This question tests the ability to manipulate lists and apply recursion to solve a common programming problem.
