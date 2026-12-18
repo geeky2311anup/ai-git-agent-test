@@ -65,6 +65,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -123,6 +125,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -211,6 +215,8 @@ Let's consider the input limit `10`.
 
 
 
+
+
 ## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
 
 **Topic:** String manipulation, Recursion
@@ -273,6 +279,8 @@ Let's consider the input array `["flower", "flow", "flight"]`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -343,6 +351,8 @@ Let's consider the input string `"hello"`.
 
 
 
+
+
 ## Question 6: Reverse a String Using Recursion
 
 **Topic:** String manipulation, Recursion
@@ -405,6 +415,8 @@ Let's consider the input string `"hello"`.
 - Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
 
 ---
+
+
 
 ## Question 7: Implement a Java function to check if a string is a palindrome.
 
@@ -472,3 +484,66 @@ Let's consider the input string `"racecar"`.
 ---
 
 This question tests the ability to manipulate strings and apply recursion to solve a common programming problem.
+
+---
+
+## Question 8: Implement a Java function to calculate the factorial of a given number using recursion.
+
+**Topic:** Recursion, Factorial Calculation
+
+**Difficulty:** Easy
+
+### Problem
+Implement a Java function named `calculateFactorial` that takes a non-negative integer as input and returns the factorial of that number.
+
+### Example
+Input: `5`
+Expected Output: `120`
+
+### Approach
+1. Define a helper method `calculateFactorialHelper` that takes the current number and the result.
+2. Base case: If the number is 0, return 1.
+3. Recursive case: Call `calculateFactorialHelper` with the current number decremented by 1 and the result multiplied by the current number.
+4. Return the result.
+
+### Java Solution
+```java
+public class FactorialCalculator {
+    public static int calculateFactorial(int number) {
+        if (number == 0) {
+            return 1;
+        }
+        return calculateFactorialHelper(number, 1);
+    }
+
+    private static int calculateFactorialHelper(int number, int result) {
+        if (number == 0) {
+            return result;
+        }
+        return calculateFactorialHelper(number - 1, result * number);
+    }
+
+    public static void main(String[] args) {
+        int input = 5;
+        int result = calculateFactorial(input);
+        System.out.println(result); // Expected output: 120
+    }
+}
+```
+
+### Dry Run
+Let's consider the input `5`.
+1. Initialize `number` to 5, `result` to 1.
+2. Call `calculateFactorialHelper` with `number` as 5, `result` as 1.
+   - Since `number` is not 0, call `calculateFactorialHelper` with `number` as 4, `result` as 1 * 5 = 5.
+     - Since `number` is not 0, call `calculateFactorialHelper` with `number` as 3, `result` as 5 * 4 = 20.
+       - Since `number` is not 0, call `calculateFactorialHelper` with `number` as 2, `result` as 20 * 3 = 60.
+         - Since `number` is not 0, call `calculateFactorialHelper` with `number` as 1, `result` as 60 * 2 = 120.
+       - Since `number` is not 0, call `calculateFactorialHelper` with `number` as 0, `result` as 120 * 1 = 120.
+     - Return 120.
+   - Return 120.
+3. Return 120.
+
+### Complexity Analysis
+- Time Complexity: O(n), where n is the input number.
+- Space Complexity: O(n), where n is the input number, due to the recursive call stack.
