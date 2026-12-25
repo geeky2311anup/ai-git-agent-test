@@ -83,6 +83,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -141,6 +143,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -265,6 +269,8 @@ Let's consider the input limit `10`.
 
 
 
+
+
 ## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
 
 **Topic:** String manipulation, Recursion
@@ -327,6 +333,8 @@ Let's consider the input array `["flower", "flow", "flight"]`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -433,6 +441,8 @@ Let's consider the input string `"hello"`.
 
 
 
+
+
 ## Question 6: Reverse a String Using Recursion
 
 **Topic:** String manipulation, Recursion
@@ -495,6 +505,8 @@ Let's consider the input string `"hello"`.
 - Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -599,6 +611,8 @@ This question tests the ability to manipulate strings and apply recursion to sol
 
 
 
+
+
 ## Question 8: Implement a Java function to calculate the factorial of a given number using recursion.
 
 **Topic:** Recursion, Factorial Calculation
@@ -661,6 +675,8 @@ Let's consider the input `5`.
 - Space Complexity: O(n), where n is the input number, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -760,6 +776,8 @@ This question tests the ability to manipulate lists and apply recursion to solve
 
 
 
+
+
 ## Question 10: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -827,6 +845,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -914,6 +934,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 12: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -981,6 +1003,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1060,6 +1084,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 14: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1127,6 +1153,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1198,7 +1226,77 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 ---
 
+
+
 ## Question 16: Implement a Java function to find the maximum value in a given array using recursion.
+
+**Topic:** Recursion, Array Maximum
+
+**Difficulty:** Easy/Medium/Hard
+
+### Problem
+Implement a Java function named `findArrayMax` that takes an array of integers as input and returns the maximum value in that array.
+
+### Example
+Input: `[1, 2, 3, 4, 5]`
+Expected Output: `5`
+
+### Approach
+1. Define a helper method `findArrayMaxHelper` that takes the current index and the array.
+2. Base case: If the index is equal to the length of the array minus one, return the current element.
+3. Recursive case: Call `findArrayMaxHelper` with the current index incremented by 1 and the remaining array.
+4. Compare the current element with the result of the recursive call and return the maximum.
+
+### Java Solution
+```java
+public class ArrayMaxFinder {
+    public static int findArrayMax(int[] array) {
+        if (array == null || array.length == 0) {
+            throw new IllegalArgumentException("Array must not be null or empty");
+        }
+        return findArrayMaxHelper(array, 0);
+    }
+
+    private static int findArrayMaxHelper(int[] array, int index) {
+        if (index == array.length - 1) {
+            return array[index];
+        }
+        int result = findArrayMaxHelper(array, index + 1);
+        return Math.max(array[index], result);
+    }
+
+    public static void main(String[] args) {
+        int[] input = {1, 2, 3, 4, 5};
+        int result = findArrayMax(input);
+        System.out.println(result); // Expected output: 5
+    }
+}
+```
+
+### Dry Run
+Let's consider the input `[1, 2, 3, 4, 5]`.
+1. Initialize `index` to 0, `result` to the first element of the array (`1`).
+2. Call `findArrayMaxHelper` with `index` as 1 and `array` as `[2, 3, 4, 5]`.
+   - Since `index` is not equal to the length of the array minus one, call `findArrayMaxHelper` with `index` as 2 and `array` as `[3, 4, 5]`.
+     - Since `index` is not equal to the length of the array minus one, call `findArrayMaxHelper` with `index` as 3 and `array` as `[4, 5]`.
+       - Since `index` is not equal to the length of the array minus one, call `findArrayMaxHelper` with `index` as 4 and `array` as `[5]`.
+         - Since `index` is equal to the length of the array minus one, return the current element (`5`).
+       - Compare 5 with the result of the recursive call (`4`) and return 5.
+     - Compare 4 with the result of the recursive call (`3`) and return 5.
+   - Compare 3 with the result of the recursive call (`2`) and return 5.
+2. Compare 2 with the result of the recursive call (`1`) and return 5.
+
+### Complexity Analysis
+- Time Complexity: O(n), where n is the length of the array.
+- Space Complexity: O(n), where n is the length of the array, due to the recursive call stack.
+
+---
+
+This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
+
+---
+
+## Question 17: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
 
