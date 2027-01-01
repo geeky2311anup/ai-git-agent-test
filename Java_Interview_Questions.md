@@ -95,6 +95,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -153,6 +155,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -301,6 +305,8 @@ Let's consider the input limit `10`.
 
 
 
+
+
 ## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
 
 **Topic:** String manipulation, Recursion
@@ -363,6 +369,8 @@ Let's consider the input array `["flower", "flow", "flight"]`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -493,6 +501,8 @@ Let's consider the input string `"hello"`.
 
 
 
+
+
 ## Question 6: Reverse a String Using Recursion
 
 **Topic:** String manipulation, Recursion
@@ -555,6 +565,8 @@ Let's consider the input string `"hello"`.
 - Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -683,6 +695,8 @@ This question tests the ability to manipulate strings and apply recursion to sol
 
 
 
+
+
 ## Question 8: Implement a Java function to calculate the factorial of a given number using recursion.
 
 **Topic:** Recursion, Factorial Calculation
@@ -745,6 +759,8 @@ Let's consider the input `5`.
 - Space Complexity: O(n), where n is the input number, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -868,6 +884,8 @@ This question tests the ability to manipulate lists and apply recursion to solve
 
 
 
+
+
 ## Question 10: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -935,6 +953,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1046,6 +1066,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 12: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1113,6 +1135,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1216,6 +1240,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 14: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1283,6 +1309,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1378,6 +1406,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 16: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1445,6 +1475,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1532,6 +1564,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 18: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1599,6 +1633,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1674,6 +1710,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 
 
 
+
+
 ## Question 20: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1737,6 +1775,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 - Space Complexity: O(n), where n is the length of the array, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -1804,6 +1844,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 
 ---
 
+
+
 ## Question 22: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1869,3 +1911,66 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 ---
 
 This question is designed to test the candidate's understanding of recursion, array manipulation, and problem-solving skills in a practical scenario.
+
+---
+
+## Question 23: Implement a Java function to reverse a string using recursion.
+
+**Topic:** Recursion, String Manipulation
+
+**Difficulty:** Medium
+
+### Problem
+Implement a Java function named `reverseString` that takes a string as input and returns the reversed version of the string.
+
+### Example
+Input: `"hello"`
+Expected Output: `"olleh"`
+
+### Approach
+1. Define a helper method `reverseStringHelper` that takes the current index and the string.
+2. Base case: If the index is equal to the length of the string minus one, return the empty string.
+3. Recursive case: Call `reverseStringHelper` with the current index incremented by 1 and the substring from the current index to the end of the string.
+4. Concatenate the result of the recursive call with the current character.
+
+### Java Solution
+```java
+public class StringReverser {
+    public static String reverseString(String str) {
+        if (str == null || str.length() == 0) {
+            return "";
+        }
+        return reverseStringHelper(str, 0);
+    }
+
+    private static String reverseStringHelper(String str, int index) {
+        if (index == str.length() - 1) {
+            return "";
+        }
+        String reversed = reverseStringHelper(str, index + 1);
+        return reversed + str.charAt(index);
+    }
+
+    public static void main(String[] args) {
+        String input = "hello";
+        String result = reverseString(input);
+        System.out.println(result); // Expected output: "olleh"
+    }
+}
+```
+
+### Dry Run
+1. Initialize `index` to 0, `reversed` to the empty string.
+2. Call `reverseStringHelper` with `index` as 1 and `str` as `"ello"`.
+   - Since `index` is not equal to the length of the string minus one, call `reverseStringHelper` with `index` as 2 and `str` as `"llo"`.
+     - Since `index` is not equal to the length of the string minus one, call `reverseStringHelper` with `index` as 3 and `str` as `"lo"`.
+       - Since `index` is not equal to the length of the string minus one, call `reverseStringHelper` with `index` as 4 and `str` as `"o"`.
+         - Since `index` is equal to the length of the string minus one, return the empty string.
+       - Concatenate the result of the recursive call (`o`) with the current character (`o`).
+     - Concatenate the result of the recursive call (`lo`) with the current character (`o`).
+   - Concatenate the result of the recursive call (`llo`) with the current character (`o`).
+2. Concatenate the result of the recursive call (`ello`) with the current character (`e`).
+
+### Complexity Analysis
+- Time Complexity: O(n), where n is the length of the string.
+- Space Complexity: O(n), where n is the length of the string, due to the recursive call stack.
