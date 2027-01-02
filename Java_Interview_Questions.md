@@ -97,6 +97,8 @@ Let's consider the input list `[1, 2, 3, 4]`.
 
 
 
+
+
 ## Question 2: Implement a Java function to check if a number is prime.
 
 **Topic:** Math and Conditional Statements
@@ -155,6 +157,8 @@ Let's consider the input number `11`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -307,6 +311,8 @@ Let's consider the input limit `10`.
 
 
 
+
+
 ## Question 4: Implement a Java program to find the longest common prefix among a list of strings using recursion.
 
 **Topic:** String manipulation, Recursion
@@ -369,6 +375,8 @@ Let's consider the input array `["flower", "flow", "flight"]`.
 - Space Complexity: O(1), as the function uses a constant amount of extra space.
 
 ---
+
+
 
 
 
@@ -503,6 +511,8 @@ Let's consider the input string `"hello"`.
 
 
 
+
+
 ## Question 6: Reverse a String Using Recursion
 
 **Topic:** String manipulation, Recursion
@@ -565,6 +575,8 @@ Let's consider the input string `"hello"`.
 - Space Complexity: O(n), where n is the length of the input string, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -697,6 +709,8 @@ This question tests the ability to manipulate strings and apply recursion to sol
 
 
 
+
+
 ## Question 8: Implement a Java function to calculate the factorial of a given number using recursion.
 
 **Topic:** Recursion, Factorial Calculation
@@ -759,6 +773,8 @@ Let's consider the input `5`.
 - Space Complexity: O(n), where n is the input number, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -886,6 +902,8 @@ This question tests the ability to manipulate lists and apply recursion to solve
 
 
 
+
+
 ## Question 10: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -953,6 +971,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1068,6 +1088,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 12: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1135,6 +1157,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1242,6 +1266,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 14: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1309,6 +1335,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1408,6 +1436,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 16: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1475,6 +1505,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1566,6 +1598,8 @@ This question tests the ability to manipulate arrays and apply recursion to solv
 
 
 
+
+
 ## Question 18: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1633,6 +1667,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 This question tests the ability to manipulate arrays and apply recursion to solve a common programming problem.
 
 ---
+
+
 
 
 
@@ -1712,6 +1748,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 
 
 
+
+
 ## Question 20: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1775,6 +1813,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 - Space Complexity: O(n), where n is the length of the array, due to the recursive call stack.
 
 ---
+
+
 
 
 
@@ -1846,6 +1886,8 @@ Let's consider the input `[1, 2, 3, 4, 5]`.
 
 
 
+
+
 ## Question 22: Implement a Java function to find the maximum value in a given array using recursion.
 
 **Topic:** Recursion, Array Maximum
@@ -1914,6 +1956,8 @@ This question is designed to test the candidate's understanding of recursion, ar
 
 ---
 
+
+
 ## Question 23: Implement a Java function to reverse a string using recursion.
 
 **Topic:** Recursion, String Manipulation
@@ -1974,3 +2018,79 @@ public class StringReverser {
 ### Complexity Analysis
 - Time Complexity: O(n), where n is the length of the string.
 - Space Complexity: O(n), where n is the length of the string, due to the recursive call stack.
+
+---
+
+## Question 24: Implement a Java function to find the longest common prefix among a list of strings using recursion.
+
+**Topic:** Recursion, String Manipulation
+
+**Difficulty:** Medium
+
+### Problem
+Implement a Java function named `findLongestCommonPrefix` that takes an array of strings as input and returns the longest common prefix among them.
+
+### Example
+Input: `["flower", "flow", "flight"]`
+Expected Output: `"fl"`
+
+### Approach
+1. Define a helper method `findLongestCommonPrefixHelper` that takes two strings and the current index.
+2. Base case: If the current index is equal to the length of the strings, return the empty string.
+3. Recursive case: Call `findLongestCommonPrefixHelper` with the strings from the current index to the end of the array.
+4. Compare the characters at the current index of the two strings. If they are the same, continue to the next character. If they are different, return the substring from the start of the current string up to the current index.
+
+### Java Solution
+```java
+public class LongestCommonPrefixFinder {
+    public static String findLongestCommonPrefix(String[] strings) {
+        if (strings == null || strings.length == 0) {
+            throw new IllegalArgumentException("Array must not be null or empty");
+        }
+        return findLongestCommonPrefixHelper(strings, 0);
+    }
+
+    private static String findLongestCommonPrefixHelper(String[] strings, int index) {
+        if (index == strings.length - 1) {
+            return "";
+        }
+        String first = strings[index];
+        String second = strings[index + 1];
+        return findLongestCommonPrefixHelper(first, second, index);
+    }
+
+    private static String findLongestCommonPrefixHelper(String first, String second, int index) {
+        if (index == first.length() || index == second.length()) {
+            return first.substring(0, index);
+        }
+        char c1 = first.charAt(index);
+        char c2 = second.charAt(index);
+        if (c1 == c2) {
+            return findLongestCommonPrefixHelper(first, second, index + 1);
+        }
+        return first.substring(0, index);
+    }
+
+    public static void main(String[] args) {
+        String[] input = {"flower", "flow", "flight"};
+        String result = findLongestCommonPrefix(input);
+        System.out.println(result); // Expected output: "fl"
+    }
+}
+```
+
+### Dry Run
+1. Initialize `index` to 0, `result` to the empty string.
+2. Call `findLongestCommonPrefixHelper` with `first` as `"flower"`, `second` as `"flow"`, and `index` as 0.
+   - Since `index` is not equal to the length of the strings, call `findLongestCommonPrefixHelper` with `first` as `"flower"` and `second` as `"flow"` with `index` as 1.
+     - Since `index` is not equal to the length of the strings, call `findLongestCommonPrefixHelper` with `first` as `"flower"` and `second` as `"flow"` with `index` as 2.
+       - Since `index` is not equal to the length of the strings, call `findLongestCommonPrefixHelper` with `first` as `"flower"` and `second` as `"flow"` with `index` as 3.
+         - Since `index` is equal to the length of the strings, return the substring from the start of the current string up to the current index (`"fl"`).
+       - Compare the characters at the current index of the two strings. If they are the same, continue to the next character. If they are different, return the substring from the start of the current string up to the current index.
+     - Compare the characters at the current index of the two strings. If they are the same, continue to the next character. If they are different, return the substring from the start of the current string up to the current index.
+   - Compare the characters at the current index of the two strings. If they are the same, continue to the next character. If they are different, return the substring from the start of the current string up to the current index.
+3. Concatenate the result of the recursive call (`fl`) with the current character (`l`).
+
+### Complexity Analysis
+- Time Complexity: O(n * m), where n is the number of strings and m is the length of the longest string.
+- Space Complexity: O(1), as we are not using any additional space.
